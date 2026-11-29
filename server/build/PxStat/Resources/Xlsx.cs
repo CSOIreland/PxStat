@@ -54,7 +54,7 @@ namespace PxStat.Resources
                     }
 
 
-                    line = line + quote + word + quote + (counter < row.Count ? sep : "");
+                    line = line + CsvField.Format(word, quote) + (counter < row.Count ? sep : "");
                     counter++;
 
                 }

@@ -704,7 +704,7 @@ namespace PxStat.Data
             foreach (DataColumn col in dt.Columns)
             {
 
-                headerText = headerText + quote + col.ColumnName + quote + (headerCounter < (dt.Columns.Count) ? sep : "");
+                headerText = headerText + CsvField.Format(col.ColumnName, quote) + (headerCounter < (dt.Columns.Count) ? sep : "");
                 headerCounter++;
             }
 
@@ -730,7 +730,7 @@ namespace PxStat.Data
                         word = result.ToString(ci != null ? ci : CultureInfo.CreateSpecificCulture(lngIsoCode));
                     }
 
-                    line = line + quote + word + quote + (i < (dt.Columns.Count - 1) ? sep : "" ) ;
+                    line = line + CsvField.Format(word, quote) + (i < (dt.Columns.Count - 1) ? sep : "" ) ;
 
 
                 }
